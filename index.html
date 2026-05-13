@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechLearn | Interactive Computer Science Learning</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top navigation for clear movement between sections -->
+  <header class="topbar" id="home">
+    <div class="logo">TechLearn</div>
+    <nav>
+      <button class="nav-link" data-target="home">Home</button>
+      <button class="nav-link" data-target="number-systems">Number Systems</button>
+      <button class="nav-link" data-target="logic-circuits">Logic Circuits</button>
+      <button class="nav-link" data-target="networks">Networks</button>
+      <button class="nav-link" data-target="scratch">Scratch</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero area introduces website purpose -->
+    <section class="hero section">
+      <h1>Welcome to TechLearn</h1>
+      <p class="subtitle">An interactive learning platform where you can explore computer science topics at your own pace.</p>
+      <div class="progress-box">
+        <p><strong>Your Progress:</strong> <span id="progress-text">0%</span></p>
+        <div class="progress-bar"><span id="progress-fill"></span></div>
+        <p class="small">Completed quizzes: <span id="quiz-count">0</span>/4</p>
+      </div>
+    </section>
+
+    <!-- Topic cards quickly guide learners to content -->
+    <section class="cards section" aria-label="Topic cards">
+      <article class="card accent-blue">
+        <div class="icon">🔢</div>
+        <h2>Number Systems</h2>
+        <p>Learn binary, decimal, octal, and hexadecimal with conversion steps and real examples.</p>
+        <button class="start-btn" data-target="number-systems">Start Learning</button>
+      </article>
+
+      <article class="card accent-green">
+        <div class="icon">⚙️</div>
+        <h2>Logic Circuits</h2>
+        <p>Understand AND, OR, and NOT gates, truth tables, and how digital decisions are made.</p>
+        <button class="start-btn" data-target="logic-circuits">Start Learning</button>
+      </article>
+
+      <article class="card accent-orange">
+        <div class="icon">🌐</div>
+        <h2>Networks</h2>
+        <p>Discover LAN and WAN, how devices connect, and how data travels online.</p>
+        <button class="start-btn" data-target="networks">Start Learning</button>
+      </article>
+
+      <article class="card accent-purple">
+        <div class="icon">🧩</div>
+        <h2>Scratch</h2>
+        <p>Explore block-based coding, build simple programs, and practice algorithmic thinking.</p>
+        <button class="start-btn" data-target="scratch">Start Learning</button>
+      </article>
+    </section>
+
+    <!-- Feature strip highlights Criterion B goals -->
+    <section class="feature-strip section">
+      <div>✅ Step-by-step lessons</div>
+      <div>🧪 Interactive simulations</div>
+      <div>📝 Practice and quizzes</div>
+      <div>📈 Track your progress</div>
+    </section>
+
+    <!-- Number Systems section -->
+    <section class="section topic" id="number-systems">
+      <h2>Number Systems</h2>
+      <p>Number systems are ways to represent values. Computers use binary (base-2), while people usually use decimal (base-10).</p>
+      <div class="grid two">
+        <div>
+          <h3>System Overview</h3>
+          <ul>
+            <li><strong>Binary (base-2):</strong> uses 0 and 1.</li>
+            <li><strong>Decimal (base-10):</strong> uses digits 0 to 9.</li>
+            <li><strong>Octal (base-8):</strong> uses 0 to 7.</li>
+            <li><strong>Hexadecimal (base-16):</strong> uses 0 to 9 and A to F.</li>
+          </ul>
+          <div class="key-box">
+            <h4>Key Points</h4>
+            <p>Each position in a number equals a power of the base. This helps you convert step-by-step between systems.</p>
+          </div>
+        </div>
+        <div class="visual">📊 Visual Placeholder<br/>Digits grouped by base and place value</div>
+      </div>
+      <h3>Conversions</h3>
+      <ul>
+        <li><strong>Decimal → Binary:</strong> repeatedly divide by 2 and read remainders in reverse.</li>
+        <li><strong>Binary → Decimal:</strong> multiply each bit by powers of 2 and add results.</li>
+        <li><strong>Binary ↔ Hexadecimal:</strong> group binary in 4 bits and map each group to one hex digit.</li>
+        <li><strong>Decimal ↔ Hexadecimal:</strong> divide by 16 for decimal to hex, or expand powers of 16 for hex to decimal.</li>
+      </ul>
+      <h3>Real-life Applications</h3>
+      <p>File sizes, memory addressing, color codes (like #00FFAA), and machine instructions all use different number systems.</p>
+      <button class="quiz-toggle" data-quiz="quiz-number">Quick Quiz</button>
+      <div class="quiz hidden" id="quiz-number" data-quiz-id="number">
+        <p>1) What is decimal 10 in binary?</p>
+        <button data-correct="true">1010</button><button>1001</button><button>1111</button>
+        <p class="feedback"></p>
+      </div>
+    </section>
+
+    <!-- Logic Circuits section -->
+    <section class="section topic" id="logic-circuits">
+      <h2>Logic Circuits</h2>
+      <p>Logic circuits process 0 and 1 inputs to produce outputs. They are the building blocks of digital systems.</p>
+      <div class="grid three">
+        <article class="gate-card">
+          <h3>AND Gate</h3>
+          <p>Output is 1 only when both inputs are 1.</p>
+          <div class="visual">AND diagram placeholder</div>
+          <table><tr><th>A</th><th>B</th><th>Out</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table>
+        </article>
+        <article class="gate-card">
+          <h3>OR Gate</h3>
+          <p>Output is 1 when at least one input is 1.</p>
+          <div class="visual">OR diagram placeholder</div>
+          <table><tr><th>A</th><th>B</th><th>Out</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table>
+        </article>
+        <article class="gate-card">
+          <h3>NOT Gate</h3>
+          <p>Output is the opposite of the input.</p>
+          <div class="visual">NOT diagram placeholder</div>
+          <table><tr><th>A</th><th>Out</th></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></table>
+        </article>
+      </div>
+
+      <h3>Interactive Simulator</h3>
+      <div class="simulator">
+        <label>Gate:
+          <select id="gate-select"><option>AND</option><option>OR</option><option>NOT</option></select>
+        </label>
+        <label>A:
+          <select id="input-a"><option>0</option><option>1</option></select>
+        </label>
+        <label id="b-wrap">B:
+          <select id="input-b"><option>0</option><option>1</option></select>
+        </label>
+        <button id="run-sim">Run</button>
+        <p><strong>Output:</strong> <span id="sim-output">-</span></p>
+      </div>
+
+      <h3>Build Your Own Circuit</h3>
+      <p>Try combining gate decisions: for example, imagine a smart door that opens only when ID is valid (A=1) AND passcode is correct (B=1).</p>
+      <button class="quiz-toggle" data-quiz="quiz-logic">Practice Quiz</button>
+      <div class="quiz hidden" id="quiz-logic" data-quiz-id="logic">
+        <p>1) For AND gate, what is output when A=1 and B=0?</p>
+        <button data-correct="true">0</button><button>1</button>
+        <p class="feedback"></p>
+      </div>
+      <h4>Key Takeaways</h4>
+      <p>Logic gates support decision-making in CPUs, sensors, robotics, and all digital systems.</p>
+    </section>
+
+    <section class="section topic" id="networks">
+      <h2>Networks</h2>
+      <p>A network connects devices so they can communicate and share data efficiently.</p>
+      <div class="grid two">
+        <div>
+          <h3>How Networks Work</h3>
+          <p>Data is split into packets, sent through routers/switches, and reassembled at the destination.</p>
+          <h3>Types of Networks</h3>
+          <ul><li><strong>LAN:</strong> Local Area Network, such as a school computer lab.</li><li><strong>WAN:</strong> Wide Area Network, such as the internet.</li></ul>
+          <h3>Real-life Examples</h3>
+          <ul><li>Internet browsing</li><li>Messaging apps</li><li>File sharing</li></ul>
+        </div>
+        <div class="visual">🖧 Visual Placeholder<br/>Devices → Router → Internet</div>
+      </div>
+      <button class="quiz-toggle" data-quiz="quiz-networks">Practice Quiz</button>
+      <div class="quiz hidden" id="quiz-networks" data-quiz-id="networks">
+        <p>1) Which network type usually covers a small area like a classroom?</p>
+        <button data-correct="true">LAN</button><button>WAN</button>
+        <p class="feedback"></p>
+      </div>
+      <h4>Key Takeaways</h4>
+      <p>Networks power communication, collaboration, and access to online resources.</p>
+    </section>
+
+    <section class="section topic" id="scratch">
+      <h2>Scratch</h2>
+      <p>Scratch is a block-based coding platform that helps beginners create games, stories, and animations.</p>
+      <div class="grid two">
+        <div>
+          <h3>About Scratch</h3>
+          <p>Instead of typing complex syntax, you drag and connect colored blocks to build programs.</p>
+          <h3>Block Categories</h3>
+          <ul><li>Motion</li><li>Looks</li><li>Sound</li><li>Events</li><li>Control</li><li>Sensing</li><li>Operators</li><li>Variables</li></ul>
+          <h3>Example Program</h3>
+          <p>When green flag clicked → move 10 steps → say "Hello" for 2 seconds.</p>
+          <h3>Try It Yourself</h3>
+          <p>Create a sprite that moves when arrow keys are pressed and says a message when it reaches an edge.</p>
+        </div>
+        <div class="visual">🧱 Visual Placeholder<br/>Scratch blocks and stage</div>
+      </div>
+      <button class="quiz-toggle" data-quiz="quiz-scratch">Practice Quiz</button>
+      <div class="quiz hidden" id="quiz-scratch" data-quiz-id="scratch">
+        <p>1) Scratch mainly uses which coding style?</p>
+        <button data-correct="true">Drag-and-drop blocks</button><button>Only text-based commands</button>
+        <p class="feedback"></p>
+      </div>
+      <h4>Key Takeaways</h4>
+      <p>Scratch builds programming logic, creativity, and confidence before advanced coding languages.</p>
+    </section>
+  </main>
+
+  <footer>
+    Learn. Practice. Understand.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
